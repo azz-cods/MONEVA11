@@ -121,14 +121,14 @@
   /* ========== SIDEBAR ========== */
   .sidebar {
     position: sticky; top: 0; height: 100vh;
-    padding: 26px 18px 20px;
-    display: flex; flex-direction: column; gap: 22px;
+    padding: 24px 18px 20px;
+    display: flex; flex-direction: column; gap: 18px;
     border-right: 1px solid var(--line);
     background: linear-gradient(180deg, var(--glass-2), var(--glass));
     backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
   }
   .brand { display: flex; align-items: center; gap: 12px; padding: 0 8px; }
-  .brand-mark { width: 40px; height: 40px; filter: drop-shadow(0 6px 18px rgba(99, 102, 241, .45)); }
+  .brand-mark { width: 40px; height: 40px; filter: drop-shadow(0 6px 18px rgba(99, 102, 241, .45)); flex: none; }
   .brand-name { font-weight: 800; letter-spacing: .24em; font-size: 17px; }
   .brand-sub { font-size: 10.5px; letter-spacing: .16em; color: var(--faint); text-transform: uppercase; margin-top: 1px; }
   .nav { display: flex; flex-direction: column; gap: 4px; }
@@ -151,25 +151,54 @@
   .nav-btn.active::before { height: 26px; }
   .nav-count { margin-left: auto; font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--glass-2); color: var(--muted); border: 1px solid var(--line); }
 
-  .sidebar-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 12px; }
+  .sidebar-bottom { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
   .privacy-badge {
-    display: flex; align-items: center; gap: 10px; padding: 11px 13px; border-radius: 15px;
+    display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-radius: 15px;
     background: rgba(74, 222, 128, .08); border: 1px solid rgba(74, 222, 128, .28);
     color: var(--ok); font-size: 12.5px; font-weight: 600;
   }
   .privacy-badge svg { width: 17px; height: 17px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; }
 
+  .feedback-link {
+    display: flex; align-items: center; gap: 11px;
+    padding: 11px 13px; border-radius: 15px; text-decoration: none;
+    background: linear-gradient(120deg, rgba(77,124,255,.16), rgba(139,92,246,.16));
+    border: 1px solid rgba(139, 92, 246, .35);
+    color: var(--text); font-weight: 600; font-size: 13px;
+    transition: transform .25s var(--ease), border-color .25s, box-shadow .25s;
+  }
+  .feedback-link:hover {
+    transform: translateY(-2px);
+    border-color: rgba(94, 234, 212, .6);
+    box-shadow: 0 10px 26px -10px rgba(99, 102, 241, .65);
+  }
+  .feedback-link .fb-ico {
+    width: 32px; height: 32px; border-radius: 10px; flex: none;
+    display: grid; place-items: center; background: var(--grad); color: #fff;
+  }
+  .feedback-link svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .feedback-link .fb-ext { margin-left: auto; opacity: .7; width: 15px; height: 15px; }
+
+  /* Kliklanadigan profil kartasi (qizil belgilangan joy) */
   .profile {
-    display: flex; align-items: center; gap: 12px; padding: 12px;
+    width: 100%; display: flex; align-items: center; gap: 12px; padding: 11px 12px;
     border-radius: 18px; border: 1px solid var(--line); background: var(--glass);
+    text-align: left; transition: all .25s var(--ease);
+  }
+  .profile:hover {
+    background: var(--glass-2);
+    border-color: rgba(77, 124, 255, .45);
+    transform: translateY(-1px);
   }
   .avatar {
     width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center;
     background: var(--grad); font-weight: 800; font-size: 17px; color: #fff; flex: none;
     box-shadow: 0 8px 20px -6px rgba(99, 102, 241, .7);
   }
-  .profile-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
-  .profile-note { font-size: 12px; color: var(--faint); }
+  .profile-info { flex: 1; min-width: 0; }
+  .profile-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+  .profile-note { font-size: 11.5px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .profile-edit-ico { width: 16px; height: 16px; color: var(--muted); flex: none; stroke: currentColor; fill: none; stroke-width: 1.9; }
 
   /* ========== MAIN & CONTROLS ========== */
   .main { padding: 34px clamp(18px, 3.4vw, 54px) 90px; min-width: 0; }
@@ -188,12 +217,6 @@
   .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--blue); opacity: .7; }
   h1 { margin: 0; font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; }
   h1 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .subtitle { margin: 10px 0 0; color: var(--muted); font-size: 15.5px; }
-  .date-chip {
-    display: flex; align-items: center; gap: 10px; padding: 9px 15px; border-radius: 99px;
-    border: 1px solid var(--line); background: var(--glass); color: var(--muted); font-size: 13px;
-  }
-  .date-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 12px var(--ok); }
 
   .view { display: none; }
   .view.active { display: block; animation: viewIn .5s var(--ease); }
@@ -229,7 +252,7 @@
       linear-gradient(160deg, #1e2b63, #151e47);
     color: #f8faff;
   }
-  .hero-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; gap: 10px; flex-wrap: wrap; }
   .hero-label { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: rgba(225,230,255,.78); }
   .hero-tag { font-size: 11.5px; padding: 5px 11px; border-radius: 99px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.2); letter-spacing: .08em; }
   .hero-amount { position: relative; z-index: 1; margin: 22px 0 18px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
@@ -271,7 +294,6 @@
   .field.invalid .msg { max-height: 40px; opacity: 1; margin-top: 7px; }
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 
-  /* Quick zeros bar */
   .zero-bar { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
   .zero-btn {
     flex: 1; min-width: 64px; height: 34px; border-radius: 10px;
@@ -297,7 +319,6 @@
   .btn:hover { background: var(--glass-2); transform: translateY(-1px); }
   .btn.danger { color: var(--danger); border-color: rgba(255, 107, 129, .35); background: rgba(255, 107, 129, .08); }
   .btn.primary { background: var(--grad); border-color: transparent; color: #fff; }
-  .btn.small { height: 38px; padding: 0 14px; font-size: 13px; }
 
   /* ========== TOOLBAR & LIST ========== */
   .toolbar { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 18px; }
@@ -328,7 +349,7 @@
 
   .empty { text-align: center; padding: 40px 20px; color: var(--muted); }
 
-  /* ========== CATEGORIES & STATS & SETTINGS ========== */
+  /* ========== CATEGORIES & SETTINGS & MODAL ========== */
   .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
   .cat-card { text-align: left; border: 1px solid var(--line); cursor: pointer; transition: transform .25s; }
   .cat-card:hover { transform: translateY(-4px); border-color: var(--c); }
@@ -338,8 +359,21 @@
   .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
   .settings-grid .card { display: grid; gap: 16px; align-content: start; }
 
+  .overlay {
+    position: fixed; inset: 0; z-index: 120; display: none; place-items: center;
+    padding: 20px; background: rgba(7, 10, 22, .72); backdrop-filter: blur(10px);
+  }
+  .overlay.open { display: grid; }
+  .modal {
+    width: 100%; max-width: 420px; padding: 26px; border-radius: 24px;
+    background: var(--bg-2); border: 1px solid var(--line-2); box-shadow: var(--shadow);
+  }
+  .modal h3 { margin: 0 0 8px; font-size: 20px; }
+  .modal p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
   /* ========== TOAST ========== */
-  .toasts { position: fixed; right: 24px; bottom: 24px; z-index: 60; display: grid; gap: 10px; pointer-events: none; }
+  .toasts { position: fixed; right: 24px; bottom: 24px; z-index: 140; display: grid; gap: 10px; pointer-events: none; }
   .toast {
     display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 16px;
     background: var(--bg-2); border: 1px solid var(--line-2); box-shadow: var(--shadow);
@@ -355,11 +389,16 @@
     .sidebar {
       position: fixed; top: auto; bottom: 0; left: 0; right: 0; height: auto; z-index: 40;
       flex-direction: row; justify-content: space-around; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
-      border-right: none; border-top: 1px solid var(--line-2);
+      border-right: none; border-top: 1px solid var(--line-2); gap: 4px;
     }
-    .brand, .nav-label, .profile, .nav-count, .privacy-badge { display: none; }
-    .nav { flex-direction: row; width: 100%; justify-content: space-around; }
-    .nav-btn { flex-direction: column; gap: 4px; padding: 8px 10px; font-size: 11px; }
+    .brand, .nav-label, .profile-note, .profile-edit-ico, .nav-count, .privacy-badge, .fb-text, .fb-ext { display: none; }
+    .sidebar-bottom { margin-top: 0; flex-direction: row; align-items: center; gap: 6px; }
+    .feedback-link { padding: 8px; border-radius: 12px; }
+    .profile { padding: 4px 8px; border-radius: 12px; }
+    .avatar { width: 32px; height: 32px; font-size: 14px; border-radius: 10px; }
+    .profile-name { font-size: 11px; max-width: 68px; }
+    .nav { flex-direction: row; flex: 1; justify-content: space-around; }
+    .nav-btn { flex-direction: column; gap: 4px; padding: 8px 6px; font-size: 11px; }
     .nav-btn::before { display: none; }
     .mini-stack { grid-template-columns: 1fr; }
   }
@@ -378,6 +417,24 @@
     <input type="password" inputmode="numeric" maxlength="4" class="pin-input" id="pinUnlockInput" placeholder="••••">
     <div class="lock-err" id="pinUnlockErr"></div>
     <button class="btn-glow" style="width:100%;height:48px;" id="pinUnlockBtn">Ochish</button>
+  </div>
+</div>
+
+<!-- PROFIL / FOYDALANUVCHI O'ZGARTIRISH MODALI -->
+<div class="overlay" id="profileModal">
+  <div class="modal">
+    <h3>Profil va Shaxsiy Xotira</h3>
+    <p>Har bir ism/hamyon uchun xarajatlar alohida saqlanadi — boshqalarga ko'rinmaydi.</p>
+    <div class="field">
+      <label for="profileNameInput">Foydalanuvchi yoki Hamyon nomi</label>
+      <div class="control">
+        <input type="text" id="profileNameInput" maxlength="28" placeholder="Masalan: Azizbek yoki Shaxsiy Hamyon">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" id="cancelProfileBtn">Bekor qilish</button>
+      <button class="btn primary" id="saveProfileBtn">Saqlash va O'tish</button>
+    </div>
   </div>
 </div>
 
@@ -425,13 +482,25 @@
         <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <span>100% Lokal & Maxfiy</span>
       </div>
-      <div class="profile">
-        <div class="avatar" id="avatarInitial">M</div>
-        <div>
+
+      <!-- GOOGLE FORM HAVOLASI -->
+      <a class="feedback-link" href="https://docs.google.com/forms/d/e/1FAIpQLScLLA_sXykvu_ONewxf7OyTK163yUSEtGL_iIaNX2DBRKjSRA/viewform" target="_blank" rel="noopener noreferrer">
+        <span class="fb-ico">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </span>
+        <span class="fb-text">Fikr bildirish (Form)</span>
+        <svg class="fb-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+
+      <!-- QIZIL BELGILANGAN JOY: PROFIL KARTASI -->
+      <button type="button" class="profile" id="profileOpenBtn" title="Profilni o'zgartirish">
+        <div class="avatar" id="avatarInitial">S</div>
+        <div class="profile-info">
           <div class="profile-name" id="profileName">Shaxsiy Hamyon</div>
-          <div class="profile-note">Faqat sizning qurilmangizda</div>
+          <div class="profile-note" id="profileSub">O'zgartirish uchun bosing</div>
         </div>
-      </div>
+        <svg class="profile-edit-ico" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      </button>
     </div>
   </aside>
 
@@ -440,23 +509,20 @@
     <div class="topbar">
       <div>
         <div class="eyebrow">Shaxsiy Moliya Nazorati</div>
-        <h1>Xarajatlaringiz <span class="grad">sir saqlanadi</span></h1>
+        <h1>Xarajatlaringiz <span class="grad">faqat sizga</span></h1>
       </div>
 
       <div class="top-controls">
-        <!-- MAXFIYLIK TUGMASI -->
         <button class="theme-btn" id="privacyToggleBtn" title="Summalarni yashirish / ko'rsatish">
           <svg id="eyeIcon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           <span id="privacyBtnText">Yashirish</span>
         </button>
 
-        <!-- QULFLASH TUGMASI -->
         <button class="theme-btn" id="lockNowBtn" style="display:none;" title="Ilovani qulflash">
           <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           <span>Qulflash</span>
         </button>
 
-        <!-- MAVZU TUGMASI -->
         <button class="theme-btn" id="themeBtn">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
           <span id="themeText">Yorug'</span>
@@ -470,7 +536,7 @@
         <div class="card hero">
           <div class="hero-top">
             <span class="hero-label">Jami Sarflangan Mablag'</span>
-            <span class="hero-tag">LOKAL XOTIRA</span>
+            <span class="hero-tag" id="activeProfileTag">SHAXSIY HAMYON</span>
           </div>
           <div class="hero-amount sensitive">
             <span class="num" id="totalSpent">0</span>
@@ -521,7 +587,7 @@
         <div class="card">
           <div class="card-head">
             <h2 class="card-title">Yangi xarajat qo'shish</h2>
-            <span class="card-hint">0 lar ajratilgan</span>
+            <span class="card-hint">0 lar alohida</span>
           </div>
 
           <form class="form" id="expenseForm" novalidate>
@@ -531,7 +597,6 @@
                 <input type="text" inputmode="numeric" id="amountInput" placeholder="0" autocomplete="off">
                 <span class="suffix">so'm</span>
               </div>
-              <!-- TEZKOR NOLLAR TUGMALARI -->
               <div class="zero-bar">
                 <button type="button" class="zero-btn" data-zeros="000">+000</button>
                 <button type="button" class="zero-btn" data-zeros="0000">+0 000</button>
@@ -582,7 +647,7 @@
         <div class="card">
           <div class="card-head">
             <h2 class="card-title">Xarajatlar tarixi</h2>
-            <span class="card-hint">Faqat sizga ko'rinadi</span>
+            <span class="card-hint">Faqat shu profilga tegishli</span>
           </div>
 
           <div class="toolbar">
@@ -648,8 +713,8 @@
 
         <div class="card">
           <h3 class="card-title">Ma'lumotlarni boshqarish</h3>
-          <p class="setting-desc">Barcha ma'lumotlar faqat shu brauzer xotirasida saqlanadi. Hech qayerga yuborilmaydi.</p>
-          <button class="btn danger" id="clearAllDataBtn">Barcha xarajatlarni butunlay o'chirish</button>
+          <p class="setting-desc">Barcha ma'lumotlar faqat shu brauzer xotirasida va faqat tanlangan profil uchun saqlanadi.</p>
+          <button class="btn danger" id="clearAllDataBtn">Shu profil xarajatlarini o'chirish</button>
         </div>
       </div>
     </section>
@@ -659,7 +724,7 @@
 <div class="toasts" id="toasts"></div>
 
 <script>
-  // ====== RAQAMLARNI 3 TA NOL (BO'SHLIQ) BILAN AJRATISH FUNKSIYASI ======
+  // ====== RAQAMLARNI 3 TA NOL (BO'SHLIQ) BILAN AJRATISH ======
   function formatSpaced(num) {
     const clean = String(num).replace(/\D/g, '');
     if (!clean) return '';
@@ -670,12 +735,26 @@
     return Number(String(str).replace(/\D/g, '')) || 0;
   }
 
-  // ====== MA'LUMOTLAR VA MAXFIYLIK HOLATI ======
-  const STORAGE_KEY = 'moneva_private_expenses_v1';
-  const SETTINGS_KEY = 'moneva_private_settings_v1';
+  // ====== HAR BIR PROFIL UCHUN ALOHIDA XOTIRA KALITI ======
+  const GLOBAL_KEY = 'moneva_global_v2';
+  let globalState = JSON.parse(localStorage.getItem(GLOBAL_KEY) || '{"profileName":"Shaxsiy Hamyon","pin":"","privacy":false,"theme":"dark"}');
 
-  let expenses = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{"limit":5000000,"pin":"","privacy":false,"theme":"dark"}');
+  function getProfileKey() {
+    const safeSlug = encodeURIComponent((globalState.profileName || 'Shaxsiy Hamyon').trim().toLowerCase());
+    return 'moneva_user_data_' + safeSlug;
+  }
+
+  function loadProfileData() {
+    const raw = localStorage.getItem(getProfileKey());
+    if (raw) {
+      return JSON.parse(raw);
+    }
+    return { expenses: [], limit: 5000000 };
+  }
+
+  let profileData = loadProfileData();
+  let expenses = profileData.expenses || [];
+  let limitAmount = profileData.limit || 5000000;
 
   const CATEGORIES = {
     food: { name: 'Oziq-ovqat', color: '#fbbf24' },
@@ -699,10 +778,46 @@
   const expenseList = document.getElementById('expenseList');
   const emptyState = document.getElementById('emptyState');
 
-  // Bugungi sanani o'rnatish
   dateInput.value = new Date().toISOString().split('T')[0];
 
-  // ====== SUMMA KIRITISHDA 0 LARNI AVTOMATIK AJRATISH ======
+  // ====== PROFIL KARTASINI BOSHQARISH (QIZIL BELGILANGAN JOY) ======
+  const profileModal = document.getElementById('profileModal');
+  const profileNameInput = document.getElementById('profileNameInput');
+
+  function updateProfileUI() {
+    const pName = globalState.profileName || 'Shaxsiy Hamyon';
+    document.getElementById('profileName').textContent = pName;
+    document.getElementById('avatarInitial').textContent = pName.charAt(0).toUpperCase() || 'M';
+    document.getElementById('activeProfileTag').textContent = pName.toUpperCase();
+    limitInput.value = formatSpaced(limitAmount);
+  }
+
+  document.getElementById('profileOpenBtn').addEventListener('click', () => {
+    profileNameInput.value = globalState.profileName || 'Shaxsiy Hamyon';
+    profileModal.classList.add('open');
+    profileNameInput.focus();
+  });
+
+  document.getElementById('cancelProfileBtn').addEventListener('click', () => {
+    profileModal.classList.remove('open');
+  });
+
+  document.getElementById('saveProfileBtn').addEventListener('click', () => {
+    const nextName = profileNameInput.value.trim();
+    if (!nextName) return;
+    saveProfileData();
+    globalState.profileName = nextName;
+    saveGlobal();
+    profileData = loadProfileData();
+    expenses = profileData.expenses || [];
+    limitAmount = profileData.limit || 5000000;
+    updateProfileUI();
+    renderAll();
+    profileModal.classList.remove('open');
+    showToast(`"${nextName}" profiliga o'tildi`);
+  });
+
+  // ====== SUMMA KIRITISHDA 0 LARNI AJRATISH ======
   amountInput.addEventListener('input', (e) => {
     e.target.value = formatSpaced(e.target.value);
   });
@@ -711,7 +826,6 @@
     e.target.value = formatSpaced(e.target.value);
   });
 
-  // Tezkor nollar tugmalari (+000, +0 000, +00 000)
   document.querySelectorAll('.zero-btn[data-zeros]').forEach(btn => {
     btn.addEventListener('click', () => {
       let currentRaw = String(amountInput.value).replace(/\D/g, '');
@@ -727,28 +841,27 @@
     amountInput.focus();
   });
 
-  // ====== MAXFIYLIK (KO'Z) VA PIN-KOD TIZIMI ======
+  // ====== MAXFIYLIK VA PIN-KOD ======
   const privacyToggleBtn = document.getElementById('privacyToggleBtn');
   const privacyBtnText = document.getElementById('privacyBtnText');
   const lockScreen = document.getElementById('lockScreen');
   const lockNowBtn = document.getElementById('lockNowBtn');
 
   function applyPrivacyUI() {
-    document.body.classList.toggle('privacy-on', settings.privacy);
-    privacyToggleBtn.classList.toggle('active-priv', settings.privacy);
-    privacyBtnText.textContent = settings.privacy ? "Ko'rsatish" : "Yashirish";
-    lockNowBtn.style.display = settings.pin ? 'inline-flex' : 'none';
-    document.getElementById('removePinBtn').style.display = settings.pin ? 'inline-flex' : 'none';
+    document.body.classList.toggle('privacy-on', Boolean(globalState.privacy));
+    privacyToggleBtn.classList.toggle('active-priv', Boolean(globalState.privacy));
+    privacyBtnText.textContent = globalState.privacy ? "Ko'rsatish" : "Yashirish";
+    lockNowBtn.style.display = globalState.pin ? 'inline-flex' : 'none';
+    document.getElementById('removePinBtn').style.display = globalState.pin ? 'inline-flex' : 'none';
   }
 
   privacyToggleBtn.addEventListener('click', () => {
-    settings.privacy = !settings.privacy;
-    saveSettings();
+    globalState.privacy = !globalState.privacy;
+    saveGlobal();
     applyPrivacyUI();
   });
 
-  // PIN-kod tekshirish (agar o'rnatilgan bo'lsa)
-  if (settings.pin) {
+  if (globalState.pin) {
     lockScreen.classList.add('active');
   }
 
@@ -759,7 +872,7 @@
 
   function unlockApp() {
     const val = document.getElementById('pinUnlockInput').value;
-    if (val === settings.pin) {
+    if (val === globalState.pin) {
       lockScreen.classList.remove('active');
       document.getElementById('pinUnlockInput').value = '';
       document.getElementById('pinUnlockErr').textContent = '';
@@ -769,9 +882,7 @@
   }
 
   lockNowBtn.addEventListener('click', () => {
-    if (settings.pin) {
-      lockScreen.classList.add('active');
-    }
+    if (globalState.pin) lockScreen.classList.add('active');
   });
 
   document.getElementById('savePinBtn').addEventListener('click', () => {
@@ -780,32 +891,32 @@
       showToast("PIN-kod aniq 4 ta raqamdan iborat bo'lishi kerak!");
       return;
     }
-    settings.pin = pin;
-    saveSettings();
+    globalState.pin = pin;
+    saveGlobal();
     applyPrivacyUI();
     document.getElementById('newPinInput').value = '';
-    showToast("PIN-kod muvaffaqiyatli o'rnatildi!");
+    showToast("PIN-kod o'rnatildi!");
   });
 
   document.getElementById('removePinBtn').addEventListener('click', () => {
-    settings.pin = '';
-    saveSettings();
+    globalState.pin = '';
+    saveGlobal();
     applyPrivacyUI();
     showToast("PIN-kod o'chirildi");
   });
 
-  // ====== MAVZU (DARK / LIGHT) ======
+  // ====== MAVZU ======
   const themeBtn = document.getElementById('themeBtn');
   const themeText = document.getElementById('themeText');
 
   function applyTheme() {
-    document.documentElement.setAttribute('data-theme', settings.theme);
-    themeText.textContent = settings.theme === 'dark' ? "Yorug'" : "Tungi";
+    document.documentElement.setAttribute('data-theme', globalState.theme || 'dark');
+    themeText.textContent = globalState.theme === 'dark' ? "Yorug'" : "Tungi";
   }
 
   themeBtn.addEventListener('click', () => {
-    settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
-    saveSettings();
+    globalState.theme = globalState.theme === 'dark' ? 'light' : 'dark';
+    saveGlobal();
     applyTheme();
   });
 
@@ -820,48 +931,44 @@
 
     if (amount <= 0 || !desc) return;
 
-    const newTx = {
+    expenses.unshift({
       id: Date.now(),
       amount,
       desc,
       cat: catInput.value,
       date: dateInput.value || new Date().toISOString().split('T')[0]
-    };
+    });
 
-    expenses.unshift(newTx);
-    saveExpenses();
-
+    saveProfileData();
     amountInput.value = '';
     descInput.value = '';
     renderAll();
-    showToast("Xarajat maxfiy saqlandi!");
+    showToast("Xarajat saqlandi!");
   });
 
   window.deleteExpense = function(id) {
     expenses = expenses.filter(item => item.id !== id);
-    saveExpenses();
+    saveProfileData();
     renderAll();
     showToast("Xarajat o'chirildi");
   };
 
-  // ====== LIMIT VA MA'LUMOTLARNI BOSHQARISH ======
-  limitInput.value = formatSpaced(settings.limit);
   document.getElementById('saveLimitBtn').addEventListener('click', () => {
     const newLim = parseSpaced(limitInput.value);
     if (newLim > 0) {
-      settings.limit = newLim;
-      saveSettings();
+      limitAmount = newLim;
+      saveProfileData();
       renderAll();
-      showToast("Oylik limit yangilandi!");
+      showToast("Oylik limit saqlandi!");
     }
   });
 
   document.getElementById('clearAllDataBtn').addEventListener('click', () => {
-    if (confirm("Haqiqatan ham barcha xarajatlarni o'chirmoqchimisiz?")) {
+    if (confirm("Shu profilning barcha xarajatlarini o'chirmoqchimisiz?")) {
       expenses = [];
-      saveExpenses();
+      saveProfileData();
       renderAll();
-      showToast("Barcha ma'lumotlar tozalandi");
+      showToast("Xarajatlar tozalandi");
     }
   });
 
@@ -891,12 +998,15 @@
   });
 
   // ====== SAQLASH VA CHIZISH ======
-  function saveExpenses() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses));
+  function saveGlobal() {
+    localStorage.setItem(GLOBAL_KEY, JSON.stringify(globalState));
   }
 
-  function saveSettings() {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  function saveProfileData() {
+    localStorage.setItem(getProfileKey(), JSON.stringify({
+      expenses,
+      limit: limitAmount
+    }));
   }
 
   function escapeHtml(str) {
@@ -940,13 +1050,13 @@
     const total = expenses.reduce((sum, tx) => sum + tx.amount, 0);
     const todayStr = new Date().toISOString().split('T')[0];
     const todayTotal = expenses.filter(tx => tx.date === todayStr).reduce((sum, tx) => sum + tx.amount, 0);
-    const remain = Math.max(0, settings.limit - total);
-    const pct = settings.limit > 0 ? Math.min(100, Math.round((total / settings.limit) * 100)) : 0;
+    const remain = Math.max(0, limitAmount - total);
+    const pct = limitAmount > 0 ? Math.min(100, Math.round((total / limitAmount) * 100)) : 0;
 
     document.getElementById('totalSpent').textContent = formatSpaced(total) || '0';
     document.getElementById('todaySpent').textContent = formatSpaced(todayTotal) || '0';
     document.getElementById('remainLimit').textContent = formatSpaced(remain) || '0';
-    document.getElementById('limitDisplay').textContent = formatSpaced(settings.limit);
+    document.getElementById('limitDisplay').textContent = formatSpaced(limitAmount);
     document.getElementById('limitPercent').textContent = pct + '%';
     document.getElementById('txCount').textContent = expenses.length;
     document.getElementById('navCount').textContent = expenses.length;
@@ -955,7 +1065,6 @@
     bar.style.width = pct + '%';
     bar.classList.toggle('warn', pct >= 85);
 
-    // Kategoriyalar bo'limi
     const catGrid = document.getElementById('categoryGrid');
     catGrid.innerHTML = '';
     Object.entries(CATEGORIES).forEach(([key, info]) => {
@@ -986,9 +1095,10 @@
     setTimeout(() => el.remove(), 2800);
   }
 
-  // Boshlang'ich ishga tushirish
+  // Ishga tushirish
   applyTheme();
   applyPrivacyUI();
+  updateProfileUI();
   renderAll();
 </script>
 </body>
